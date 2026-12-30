@@ -1,0 +1,253 @@
+{
+ "summary": {
+  "entries": 26,
+  "about_shape": 23,
+  "entries_found": 23,
+  "endpoint_pairs": 392,
+  "pairs_found": 375,
+  "pairs_not_in_description": 6,
+  "pairs_we_list_and_they_do_not": 39,
+  "examples": [
+   [
+    "[]",
+    "GET /repos/{owner}/{repo}/code-scanning/default-setup"
+   ],
+   [
+    "assignee",
+    "DELETE /repos/{owner}/{repo}/issues/{issue_number}/relates_to/{issue_id}"
+   ],
+   [
+    "assignee",
+    "GET /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"
+   ],
+   [
+    "assignee",
+    "GET /repos/{owner}/{repo}/issues/{issue_number}/relates_to"
+   ],
+   [
+    "assignee",
+    "PATCH /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}"
+   ],
+   [
+    "assignee",
+    "POST /repos/{owner}/{repo}/issues/{issue_number}/relates_to"
+   ],
+   [
+    "assignee",
+    "POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers/rerequest"
+   ],
+   [
+    "forks",
+    "GET /orgs/{org}/migrations"
+   ],
+   [
+    "forks",
+    "GET /orgs/{org}/migrations/{migration_id}"
+   ],
+   [
+    "forks",
+    "GET /orgs/{org}/migrations/{migration_id}/repositories"
+   ],
+   [
+    "forks",
+    "GET /user/migrations"
+   ],
+   [
+    "forks",
+    "GET /user/migrations/{migration_id}"
+   ]
+  ]
+ },
+ "entries": [
+  {
+   "entry": "Remove deprecated `rate` property from rate limit endpoint",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove deprecated `permission` property from request when a team is created",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Updates the \"Get repository content\" API, so that, when listing the contents of a directory, submodules have the `type` \"submodule\" instead of the `type` \"file\"",
+   "endpoints": 1,
+   "found": null
+  },
+  {
+   "entry": "Change Content-Type of SARIF response",
+   "endpoints": 0,
+   "found": null
+  },
+  {
+   "entry": "Remove deprecated `use_squash_pr_title_as_default` property from repo settings endpoints",
+   "endpoints": 71,
+   "found": 68,
+   "not_in_description": 2,
+   "missed": [
+    "GET /teams/{team_id}/repos/{owner}/{repo}"
+   ]
+  },
+  {
+   "entry": "Remove `authorizations_url` from the API root (`GET /`)",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Deprecate support for the `beta` media type",
+   "endpoints": 76,
+   "found": 73,
+   "not_in_description": 2,
+   "missed": [
+    "GET /teams/{team_id}/repos/{owner}/{repo}"
+   ]
+  },
+  {
+   "entry": "This changeset removes the underspecified fields `history` and `forks` from the base-gist object",
+   "endpoints": 10,
+   "found": 10,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Change success status code from `204` to `202` for deleting an installation",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove `secret_scanning_push_protection_custom_link_enabled` from the organization request and response",
+   "endpoints": 2,
+   "found": 2,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove `javascript` and `typescript` values from the `languages` enum in code scanning default setup responses, in favor of `javascript-typescript`",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove deprecated `has_downloads` property from Repository response",
+   "endpoints": 131,
+   "found": 129,
+   "not_in_description": 2,
+   "missed": []
+  },
+  {
+   "entry": "Change create repository response from `422` to `451` when blocked by trade controls",
+   "endpoints": 2,
+   "found": 2,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Change delete organization response from `403` to `451` when blocked by trade controls",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Change remove organization member response from `403` to `451` when blocked by trade controls",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Change update organization membership response from `403` to `451` when blocked by trade controls",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Change accept repository invitation response from `403` to `451` when blocked by trade controls",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove deprecated `hub_url` property from API root response",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Deprecate `cvss` property in favor of `cvss_severities` for advisory APIs",
+   "endpoints": 13,
+   "found": 13,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove repository detail fields from migration resource responses",
+   "endpoints": 8,
+   "found": 8,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove deprecated `/hub` endpoint",
+   "endpoints": 0,
+   "found": null
+  },
+  {
+   "entry": "Remove `merge_commit_sha` field from pull request responses",
+   "endpoints": 20,
+   "found": 11,
+   "not_in_description": 0,
+   "missed": [
+    "GET /events",
+    "GET /networks/{owner}/{repo}/events",
+    "GET /orgs/{org}/events",
+    "GET /repos/{owner}/{repo}/events",
+    "GET /users/{username}/events",
+    "GET /users/{username}/events/orgs/{org}",
+    "GET /users/{username}/events/public",
+    "GET /users/{username}/received_events",
+    "GET /users/{username}/received_events/public"
+   ]
+  },
+  {
+   "entry": "Change workflow dispatch response from `204` to `200` with workflow run details",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove deprecated singular \"assignee\" field from Issue and Pull Request endpoints",
+   "endpoints": 42,
+   "found": 42,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Change `selected_repository_ids` parameter to only accept integers for Dependabot org secrets",
+   "endpoints": 1,
+   "found": 1,
+   "not_in_description": 0,
+   "missed": []
+  },
+  {
+   "entry": "Remove the `bundle` property from attestation list responses",
+   "endpoints": 5,
+   "found": 5,
+   "not_in_description": 0,
+   "missed": []
+  }
+ ]
+}

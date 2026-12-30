@@ -1,0 +1,699 @@
+{
+ "summary": {
+  "projects_that_call_the_api": 67,
+  "verdicts": {
+   "clear": 36,
+   "none": 34,
+   "safe": 26,
+   "breaks": 1,
+   "check": 4
+  },
+  "calls": 380,
+  "lines": {
+   "breakwho": 1,
+   "compiler": 1,
+   "word_search": 415
+  },
+  "compiler_lines_found": {
+   "breakwho": 1,
+   "word_search": 1
+  },
+  "projects_flagged": {
+   "breakwho": 1,
+   "compiler": 1,
+   "words": 32
+  }
+ },
+ "projects": [
+  {
+   "name": "BoyWithSilverWings/generate-og-image",
+   "version": "261fe56da2f7",
+   "verdict": "clear",
+   "calls": 2,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "IgnusG/jest-report-action",
+   "version": "c006b890ba3c",
+   "verdict": "clear",
+   "calls": 2,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "JCofman/webPagetestAction",
+   "version": "de59b3f23ba0",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "JulienKode/team-labeler-action",
+   "version": "fb348478cffd",
+   "verdict": "clear",
+   "calls": 4,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 4
+  },
+  {
+   "name": "MorrisonCole/pr-lint-action",
+   "version": "9818ef124a4f",
+   "verdict": "clear",
+   "calls": 10,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 5
+  },
+  {
+   "name": "Naturalclar/issue-action",
+   "version": "1ba0f6c220ac",
+   "verdict": "safe",
+   "calls": 3,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "Renato66/auto-label",
+   "version": "f6a6e622dd6c",
+   "verdict": "clear",
+   "calls": 2,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "TimonVS/pr-labeler-action",
+   "version": "506f1ec19ca6",
+   "verdict": "clear",
+   "calls": 2,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "actions/checkout",
+   "version": "f548e57e544e",
+   "verdict": "safe",
+   "calls": 4,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 12
+  },
+  {
+   "name": "actions/create-release",
+   "version": "4c11c9fe1dcd",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "actions/delete-package-versions",
+   "version": "4dbb860504f6",
+   "verdict": "clear",
+   "calls": 2,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "actions/first-interaction",
+   "version": "a1db7729b356",
+   "verdict": "safe",
+   "calls": 3,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 5
+  },
+  {
+   "name": "actions/labeler",
+   "version": "720a775701cf",
+   "verdict": "safe",
+   "calls": 4,
+   "touched": 1,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 3
+  },
+  {
+   "name": "actions/stale",
+   "version": "ec121ca3e788",
+   "verdict": "breaks",
+   "calls": 14,
+   "touched": 4,
+   "breaks": 1,
+   "compiler": 1,
+   "word_search": 39
+  },
+  {
+   "name": "actions/toolkit",
+   "version": "01538f29fbbf",
+   "verdict": "clear",
+   "calls": 7,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 60
+  },
+  {
+   "name": "actions/upload-release-asset",
+   "version": "ef2adfe8cb8e",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "andresz1/size-limit-action",
+   "version": "94bc357df29c",
+   "verdict": "clear",
+   "calls": 3,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "author/action-rollback",
+   "version": "5e7dd5c4692a",
+   "verdict": "clear",
+   "calls": 5,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "butlerlogic/action-autotag",
+   "version": "7421fe030009",
+   "verdict": "clear",
+   "calls": 4,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "c-hive/fresh-bot",
+   "version": "ee7e841da0ce",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 2
+  },
+  {
+   "name": "c-hive/gha-remove-artifacts",
+   "version": "62c2fbea931b",
+   "verdict": "clear",
+   "calls": 3,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 2
+  },
+  {
+   "name": "carlesnunez/check-my-bundlephobia",
+   "version": "d13e7823b1a4",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 4
+  },
+  {
+   "name": "cirrus-actions/branch-guard",
+   "version": "a8ae6e6ea359",
+   "verdict": "safe",
+   "calls": 2,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "crazy-max/ghaction-github-labeler",
+   "version": "136087997fd7",
+   "verdict": "clear",
+   "calls": 6,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "crazy-max/ghaction-virustotal",
+   "version": "e338d7743af4",
+   "verdict": "clear",
+   "calls": 5,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "cristianpb/analytics-google",
+   "version": "b3c78072ac7f",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "cypress-io/github-action",
+   "version": "ad8a3f111df5",
+   "verdict": "safe",
+   "calls": 3,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 3
+  },
+  {
+   "name": "damccorm/tag-ur-it",
+   "version": "4689c0ef99e7",
+   "verdict": "safe",
+   "calls": 4,
+   "touched": 4,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 4
+  },
+  {
+   "name": "deepakputhraya/action-pr-title",
+   "version": "077bddd7bdab",
+   "verdict": "safe",
+   "calls": 1,
+   "touched": 1,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 2
+  },
+  {
+   "name": "dessant/lock-threads",
+   "version": "09f5010c8811",
+   "verdict": "safe",
+   "calls": 6,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "gagoar/use-herald-action",
+   "version": "7ea8f168c918",
+   "verdict": "safe",
+   "calls": 8,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 3
+  },
+  {
+   "name": "google/secrets-sync-action",
+   "version": "7840777f2425",
+   "verdict": "safe",
+   "calls": 11,
+   "touched": 3,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "goreleaser/goreleaser-action",
+   "version": "b03eb69ccd2f",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 3
+  },
+  {
+   "name": "gr2m/twitter-together",
+   "version": "5c4c327d1ad1",
+   "verdict": "check",
+   "calls": 9,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 2
+  },
+  {
+   "name": "hiwelo/new-dependencies-action",
+   "version": "9dec3ca1d3b8",
+   "verdict": "safe",
+   "calls": 6,
+   "touched": 1,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "hmarr/auto-approve-action",
+   "version": "05a696a09d38",
+   "verdict": "safe",
+   "calls": 4,
+   "touched": 1,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 10
+  },
+  {
+   "name": "jpmcb/prow-github-actions",
+   "version": "3b0e33e5bd3d",
+   "verdict": "safe",
+   "calls": 79,
+   "touched": 28,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 187
+  },
+  {
+   "name": "kamilkisiela/graphql-inspector",
+   "version": "1a776332f976",
+   "verdict": "safe",
+   "calls": 4,
+   "touched": 1,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 2
+  },
+  {
+   "name": "kentaro-m/auto-assign-action",
+   "version": "08e722927f78",
+   "verdict": "check",
+   "calls": 3,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 3
+  },
+  {
+   "name": "lannonbr/issue-label-manager-action",
+   "version": "27295bcfbcb0",
+   "verdict": "clear",
+   "calls": 4,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "maxkomarychev/merge-pal-action",
+   "version": "7a3bca37e260",
+   "verdict": "safe",
+   "calls": 5,
+   "touched": 3,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "metcalfc/changelog-generator",
+   "version": "dbc858eb69c0",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 4
+  },
+  {
+   "name": "mooyoul/tslint-actions",
+   "version": "9f58dbc98344",
+   "verdict": "clear",
+   "calls": 4,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "mxschmitt/action-tmate",
+   "version": "7a47031e0b4a",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "neofinancial/ticket-check-action",
+   "version": "9f00a7cff354",
+   "verdict": "safe",
+   "calls": 8,
+   "touched": 3,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 3
+  },
+  {
+   "name": "nwtgck/actions-netlify",
+   "version": "2304451b4038",
+   "verdict": "clear",
+   "calls": 7,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "olivr/copybara-action",
+   "version": "042b4395839f",
+   "verdict": "safe",
+   "calls": 6,
+   "touched": 4,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 4
+  },
+  {
+   "name": "opsless/ms-teams-github-actions",
+   "version": "80c7fab12f98",
+   "verdict": "safe",
+   "calls": 2,
+   "touched": 1,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "pascalgn/automerge-action",
+   "version": "7961b8b5eec5",
+   "verdict": "check",
+   "calls": 17,
+   "touched": 10,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 6
+  },
+  {
+   "name": "pascalgn/size-label-action",
+   "version": "27a1fdd9e5a5",
+   "verdict": "clear",
+   "calls": 3,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "peaceiris/actions-hugo",
+   "version": "1d7cb67e4723",
+   "verdict": "clear",
+   "calls": 2,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "peaceiris/actions-mdbook",
+   "version": "a6f333f62c4b",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "peaceiris/actions-pixela",
+   "version": "cf587adb5d3c",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "peter-evans/create-issue-from-file",
+   "version": "c7f59dbd238b",
+   "verdict": "safe",
+   "calls": 4,
+   "touched": 3,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "peter-evans/create-pull-request",
+   "version": "0fb406375a09",
+   "verdict": "safe",
+   "calls": 16,
+   "touched": 8,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 4
+  },
+  {
+   "name": "pulumi/actions",
+   "version": "ef11beaf4f67",
+   "verdict": "safe",
+   "calls": 6,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 3
+  },
+  {
+   "name": "robvanderleek/create-issue-branch",
+   "version": "d102436e2ed9",
+   "verdict": "check",
+   "calls": 23,
+   "touched": 11,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 14
+  },
+  {
+   "name": "seferov/pr-lint-action",
+   "version": "cbef81c153f3",
+   "verdict": "safe",
+   "calls": 2,
+   "touched": 1,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "softprops/action-gh-release",
+   "version": "68548d16fef1",
+   "verdict": "clear",
+   "calls": 12,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 11
+  },
+  {
+   "name": "softprops/turnstyle",
+   "version": "ec55c2cd3cc3",
+   "verdict": "safe",
+   "calls": 9,
+   "touched": 3,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 8
+  },
+  {
+   "name": "tibdex/autosquash",
+   "version": "de9b409e1f23",
+   "verdict": "safe",
+   "calls": 4,
+   "touched": 2,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 1
+  },
+  {
+   "name": "tylermurry/github-pr-landmine",
+   "version": "f81165e341c2",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 1
+  },
+  {
+   "name": "tzkhan/pr-update-action",
+   "version": "bbd4c9395df8",
+   "verdict": "safe",
+   "calls": 1,
+   "touched": 1,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "wagoid/commitlint-github-action",
+   "version": "b948419dd99f",
+   "verdict": "clear",
+   "calls": 2,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "webbertakken/unity-test-runner",
+   "version": "39a8a36fe41d",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 1
+  },
+  {
+   "name": "xt0rted/block-autosquash-commits-action",
+   "version": "87d56ca2c3f0",
+   "verdict": "clear",
+   "calls": 1,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  },
+  {
+   "name": "zweitag/github-actions",
+   "version": "d667690b57e1",
+   "verdict": "clear",
+   "calls": 4,
+   "touched": 0,
+   "breaks": 0,
+   "compiler": 0,
+   "word_search": 0
+  }
+ ]
+}
