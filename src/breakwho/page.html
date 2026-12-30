@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>breakwho: who breaks when the API changes</title>
+<style>
+:root { --ink:#1d1a2f; --soft:#625d78; --line:#d9d5e6; --paper:#fbfaff; --card:#fff; --bad:#b3123f; --maybe:#8a5a00; --ok:#5a6472; --accent:#4b32c3; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.5 "Avenir Next", "Segoe UI", "Noto Sans", sans-serif; }
+main { max-width:1120px; margin:0 auto; padding:40px 24px 64px; }
+h1 { font-size:clamp(1.7rem, 4vw, 2.5rem); line-height:1.15; margin:0 0 8px; letter-spacing:-.02em; max-width:22ch; }
+.lead { color:var(--soft); max-width:64ch; margin:0 0 28px; }
+h2 { font-size:1.15rem; margin:36px 0 10px; }
+.strip { display:flex; flex-wrap:wrap; gap:4px; }
+.strip button { width:26px; height:26px; border-radius:5px; border:0; padding:0; cursor:pointer; background:#d5d9df; }
+.strip button.breaks { background:var(--bad); } .strip button.check { background:#e0a63a; } .strip button.safe { background:#8e9bb0; }
+.strip button:focus-visible, .gone button:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.strip button[aria-pressed=true] { box-shadow:0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.key { display:flex; flex-wrap:wrap; gap:6px 20px; margin:12px 0 0; padding:0; list-style:none; font-size:.9rem; }
+.key i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; background:#d5d9df; }
+.key .breaks i { background:var(--bad); } .key .check i { background:#e0a63a; } .key .safe i { background:#8e9bb0; }
+.picked { min-height:1.6em; margin:10px 0 0; font-size:.95rem; }
+.cols { display:grid; grid-template-columns:270px minmax(0,1fr); gap:32px; align-items:start; }
+.gone { list-style:none; margin:0; padding:0; }
+.gone button { width:100%; box-sizing:border-box; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); padding:9px 4px; font:inherit; color:inherit; cursor:pointer; }
+.gone button[aria-pressed=true] { background:#ece8ff; }
+.gone code { font-size:.86rem; overflow-wrap:anywhere; } .gone small { display:block; color:var(--soft); } .gone b { color:var(--bad); font-weight:600; }
+article { background:var(--card); border:1px solid var(--line); border-radius:8px; margin:0 0 16px; padding:16px 18px; }
+article h3 { margin:0; font-size:1.05rem; overflow-wrap:anywhere; } article h3 a { color:var(--accent); }
+.meta { color:var(--soft); font-size:.88rem; margin:2px 0 0; }
+.hit { border-top:1px solid var(--line); margin-top:12px; padding-top:12px; }
+pre { margin:0 0 6px; background:#1d1a2f; color:#f1eeff; padding:10px 12px; border-radius:6px; white-space:pre-wrap; overflow-wrap:anywhere; font:.82rem/1.5 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; }
+.what { margin:0; } .what strong { color:var(--bad); } .maybe strong { color:var(--maybe); }
+.where { margin:0; color:var(--soft); font-size:.85rem; overflow-wrap:anywhere; }
+details { margin-top:8px; } summary { cursor:pointer; font-weight:600; }
+.names { columns:3 220px; padding:0; list-style:none; font-size:.9rem; } .names li { overflow-wrap:anywhere; break-inside:avoid; }
+.foot { color:var(--soft); font-size:.9rem; max-width:70ch; margin-top:36px; }
+@media (max-width:760px) { .cols { grid-template-columns:minmax(0,1fr); gap:8px; } main { padding:24px 16px 48px; } }
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+const R = /*DATA*/null;
+const LABEL = { breaks:"breaks", check:"check by hand", safe:"uses changed endpoints, but not the changed parts", clear:"does not call a changed endpoint", none:"no API calls found" };
+const el = (tag, props = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in n && k !== "list" ? n[k] = v : n.setAttribute(k, v); n.append(...kids.filter(k => k != null)); return n; };
+const n = (count, one, many = one + "s") => `${count} ${count === 1 ? one : many}`;
+let picked = null;
+const app = document.getElementById("app"), shown = R.projects.filter(p => p.verdict !== "none");
+const broken = shown.filter(p => p.verdict === "breaks");
+app.append(
+  el("h1", {}, `${broken.length} of ${n(shown.length, "client project")} would break`),
+  el("p", { className:"lead" }, `The API moves from version ${R.from} to ${R.to}, and ${R.changed_endpoints} of its ${R.endpoints} endpoints lose or change something. We read each client's code to see which ones rely on a part that goes away. Each square is one project.`));
+const strip = el("div", { className:"strip" }), note = el("p", { className:"picked", "aria-live":"polite" });
+for (const p of shown) strip.append(el("button", { className:p.verdict, type:"button", title:p.name, "aria-label":`${p.name}: ${LABEL[p.verdict]}`, "aria-pressed":"false", onclick(e) {
+  strip.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget));
+  note.replaceChildren(el("b", {}, p.name), ` ${LABEL[p.verdict]}. ${n(p.calls, "API call")}, ${p.touched} to an endpoint that changes.`);
+  document.getElementById("p-" + p.name)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"nearest" });
+} }));
+const key = el("ul", { className:"key" });
+for (const v of ["breaks", "check", "safe", "clear"]) key.append(el("li", { className:v }, el("i"), `${R.counts[v] || 0} ${v === "breaks" ? "would break" : LABEL[v]}`));
+app.append(strip, key, note);
+
+const list = el("ul", { className:"gone" }), cards = el("div");
+const few = R.changes.filter(c => c.projects.length || c.maybe.length || c.endpoints > 9).slice(0, 14);
+for (const c of few) list.append(el("li", {}, el("button", { type:"button", "aria-pressed":"false", onclick() { picked = picked === c.name ? null : c.name; draw(); } },
+  el("code", {}, c.name), el("small", {}, `${n(c.endpoints, "endpoint")}, `, c.projects.length ? el("b", {}, `breaks ${c.projects.length}`) : c.maybe.length ? `may affect ${c.maybe.length}` : "breaks nobody here"))));
+app.append(el("div", { className:"cols" }, el("section", {}, el("h2", {}, "What goes away"), list), el("section", {}, el("h2", {}, "Who relies on it"), cards)));
+
+function hit(b) {
+  return el("div", { className:"hit" + (b.certain ? "" : " maybe") }, el("pre", {}, b.code),
+    el("p", { className:"what" }, el("strong", {}, b.effect[0].toUpperCase() + b.effect.slice(1) + "."), ` In ${b.call}, ${b.change.replaceAll("`", "")}.`),
+    el("p", { className:"where" }, `${b.file}, line ${b.line}` + (b.call_line !== b.line || b.call_file !== b.file ? `. The call is made in ${b.call_file}, line ${b.call_line}` : "")));
+}
+function draw() {
+  [...list.querySelectorAll("button")].forEach((b, i) => b.setAttribute("aria-pressed", few[i].name === picked));
+  const c = R.changes.find(c => c.name === picked), who = c && [...c.projects, ...c.maybe];
+  cards.replaceChildren(...shown.filter(p => p.breaks.length && (!who || who.includes(p.name))).map(p => el("article", { id:"p-" + p.name },
+    el("h3", {}, p.url ? el("a", { href:p.url }, p.name) : p.name),
+    el("p", { className:"meta" }, `${n(p.calls, "API call")} found, ${p.touched} to a changed endpoint` + (p.asks_for.length ? `. Its code already asks for version ${p.asks_for.join(", ")}` : "")),
+    ...p.breaks.slice(0, 4).map(hit),
+    p.breaks.length > 4 ? el("details", {}, el("summary", {}, `${p.breaks.length - 4} more`), ...p.breaks.slice(4).map(hit)) : null)));
+  if (!cards.children.length) cards.append(el("p", {}, "None of these projects uses it."));
+}
+draw();
+const rest = v => { const g = shown.filter(p => p.verdict === v); return g.length ? el("details", {}, el("summary", {}, `${LABEL[v][0].toUpperCase() + LABEL[v].slice(1)} (${g.length})`),
+  el("ul", { className:"names" }, ...g.map(p => el("li", {}, p.name + (v === "check" && p.unsure[0] ? `: ${p.unsure[0].file}, line ${p.unsure[0].line}` : ""))))) : ""; };
+app.append(el("h2", {}, "Everyone else"), rest("check"), rest("safe"), rest("clear"),
+  el("p", { className:"foot" }, "Nothing breaks until a project moves to the new version. The code was read, not run, and no language model was used. \"Check by hand\" means a reply went into code we could not follow, so a break there may be hidden."));
+</script></body></html>
